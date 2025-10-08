@@ -50,8 +50,8 @@ GLuint compileShader(GLenum type, const char* filepath) {
 // Crear programa de shaders
 // ===============================
 GLuint createShaderProgram() {
-    GLuint vertexShader = compileShader(GL_VERTEX_SHADER, "../shaders/original.vert");
-    GLuint fragmentShader = compileShader(GL_FRAGMENT_SHADER, "../shaders/original.frag");
+    GLuint vertexShader = compileShader(GL_VERTEX_SHADER, "shaders/original.vert");
+    GLuint fragmentShader = compileShader(GL_FRAGMENT_SHADER, "shaders/original.frag");
 
     GLuint shaderProgram = glCreateProgram();
     glAttachShader(shaderProgram, vertexShader);
@@ -155,7 +155,7 @@ int main() {
 
     // Cargar modelo con Assimp
     Assimp::Importer importer;
-    const aiScene* scene = importer.ReadFile("../models/homer.obj",
+    const aiScene* scene = importer.ReadFile("models/mona0.obj",
                                              aiProcess_Triangulate | aiProcess_FlipUVs);
     if (!scene || !scene->mRootNode || scene->mFlags & AI_SCENE_FLAGS_INCOMPLETE) {
         std::cout << "Assimp error: " << importer.GetErrorString() << std::endl;
